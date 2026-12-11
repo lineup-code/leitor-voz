@@ -1,5 +1,12 @@
 import type { Analise, EnginesInfo, SpeakRequest, VoiceOption } from "../shared/types";
 
+import { modoSanta } from "./modoSanta";
+
+function fetchApi(url: string, init?: RequestInit): Promise<Response> {
+  if (modoSanta()) return Promise.reject(new Error("Serviços remotos desativados na homologação da Santa."));
+  return fetch(url, init);
+}
+
 let accessCode = "";
 export const setAccessCode = (code: string) => (accessCode = code);
 
@@ -16,8 +23,9 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 export async function getEngines(): Promise<EnginesInfo | null> {
+  if (modoSanta()) return null;
   try {
-    const res = await fetch("/api/engines");
+    const res = await fetchApi("/api/engines");
     return res.ok ? await res.json() : null;
   } catch {
     return null;
@@ -25,7 +33,7 @@ export async function getEngines(): Promise<EnginesInfo | null> {
 }
 
 export async function getElevenVoices(): Promise<VoiceOption[]> {
-  const res = await fetch("/api/voices?engine=elevenlabs", { headers: headers() });
+  const res = await fetchApi("/api/voices?engine=elevenlabs", { headers: headers() });
   if (!res.ok) throw new Error(await errorMessage(res));
   return res.json();
 }
@@ -36,7 +44,7 @@ export interface SpeakResult {
 }
 
 export async function speak(body: SpeakRequest, signal?: AbortSignal): Promise<SpeakResult> {
-  const res = await fetch("/api/speak", {
+  const res = await fetchApi("/api/speak", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...headers() },
     body: JSON.stringify(body),
@@ -47,7 +55,7 @@ export async function speak(body: SpeakRequest, signal?: AbortSignal): Promise<S
 }
 
 export async function analyze(text: string, signal?: AbortSignal): Promise<Analise> {
-  const res = await fetch("/api/analyze", {
+  const res = await fetchApi("/api/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...headers() },
     body: JSON.stringify({ text }),

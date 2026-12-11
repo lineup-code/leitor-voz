@@ -213,3 +213,18 @@ describe("expectativas: só a palavra pedida muda", () => {
     for (const p of ["aspecto", "espectador", "perspectiva", "respectivo", "detectar", "expectante"]) expect(sons(p)).not.toContain("\u0306");
   });
 });
+
+describe("estímulos diagnósticos dos perfis atuais da Santa", () => {
+  it("não exige diferença de São Paulo onde a regra atual não muda a entrada Kokoro", () => {
+    const frase = "A pasta ficou na porta desde cedo.";
+    expect(sons(frase, "paulistano")).toBe(sons(frase, "neutro"));
+    expect(sons(frase, "carioca")).not.toBe(sons(frase, "neutro"));
+  });
+
+  it("inclui um estímulo em que o R atual realmente distingue padrão de São Paulo", () => {
+    const frase = "O bar da esquina fechou.";
+    expect(sons(frase, "neutro")).toContain("bˈar");
+    expect(sons(frase, "paulistano")).toContain("bˈaɾ");
+    expect(sons(frase, "carioca")).not.toBe(sons(frase, "paulistano"));
+  });
+});

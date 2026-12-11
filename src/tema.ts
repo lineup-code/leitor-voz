@@ -2,6 +2,8 @@
  * Tema claro / noturno. A escolha fica salva no navegador; sem escolha, segue o sistema.
  * O <head> de cada página aplica o tema salvo antes de desenhar (sem piscar o claro).
  */
+import { chavePersistencia } from "./modoSanta";
+
 const CHAVE = "leitor-voz:tema";
 type Tema = "claro" | "noturno";
 const COR_BARRA: Record<Tema, string> = { claro: "#1a2238", noturno: "#0b0f1a" };
@@ -29,7 +31,7 @@ export function montarTema(): void {
     const t: Tema = atual() === "noturno" ? "claro" : "noturno";
     aplicar(t, botao);
     try {
-      localStorage.setItem(CHAVE, t);
+      localStorage.setItem(chavePersistencia(CHAVE), t);
     } catch {
       /* navegador sem armazenamento: vale só nesta visita */
     }

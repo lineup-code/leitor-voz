@@ -85,6 +85,22 @@ export function aplicarPredefinicao(atual: Ajustes, id: string): Ajustes {
   return p ? { ...atual, ...p.ajustes } : atual;
 }
 
+/** A referência de teste nasce limpa: não herda dicionário, prosódia ou outros ajustes de uma sessão. */
+export function referenciaSantaLaboratorio(sotaque: Sotaque = "neutro"): Ajustes {
+  return { ...aplicarPredefinicao(PADRAO, "referencia"), sotaque };
+}
+
+/** Na homologação, pedir a referência significa restaurá-la inteira. Outros presets são explorações. */
+export function aplicarPredefinicaoLaboratorio(atual: Ajustes, id: string, santa: boolean): Ajustes {
+  return santa && id === "referencia" ? referenciaSantaLaboratorio() : aplicarPredefinicao(atual, id);
+}
+
+/** A homologação começa na referência aprovada e só admite a voz Santa. */
+export function ajustesIniciaisLaboratorio(santa: boolean, lado: "a" | "b", salvo?: Partial<Ajustes>): Ajustes {
+  const base = santa ? referenciaSantaLaboratorio() : { ...PADRAO, ...(lado === "b" ? { voz: "piper-faber" } : {}) };
+  return { ...base, ...salvo, ...(santa ? { voz: "kokoro-santa" } : {}) };
+}
+
 export const TEXTOS_EXEMPLO: { id: string; nome: string; texto: string }[] = [
   {
     id: "aula", nome: "Aula de dança",

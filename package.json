@@ -10,6 +10,8 @@
     "dev:api": "wrangler dev --port 8787",
     "build": "npm run typecheck && vitest run && vite build",
     "build:web": "vite build",
+    "build:santa": "npm run typecheck && vitest run && vite build --mode santa --outDir dist-santa",
+    "preview:santa": "vite preview --mode santa --outDir dist-santa",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p worker/tsconfig.json",
     "test": "vitest run",
     "deploy": "wrangler deploy"

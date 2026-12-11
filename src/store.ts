@@ -1,6 +1,7 @@
 // Personas salvas no navegador (localStorage), com proteção para quando o armazenamento falha.
 import { migrarPersona, PERSONAS_PADRAO } from "../shared/persona";
 import type { Persona } from "../shared/types";
+import { chavePersistencia } from "./modoSanta";
 
 const KEY = "leitor-voz:personas:v1";
 const ACTIVE = "leitor-voz:ativa";
@@ -9,7 +10,7 @@ const CODE = "leitor-voz:acesso";
 
 function read<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = localStorage.getItem(chavePersistencia(key));
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -18,7 +19,7 @@ function read<T>(key: string, fallback: T): T {
 
 function write(key: string, value: unknown) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(chavePersistencia(key), JSON.stringify(value));
   } catch {
     /* modo privado ou cota cheia: segue só em memória */
   }

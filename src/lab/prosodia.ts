@@ -3,6 +3,7 @@
 import { LISTA_ABRE, LISTA_FECHA, parseMarkup } from "../../shared/markup";
 import { ehPerguntaSimNao } from "./entonacao";
 import type { Ajustes } from "./ajustes";
+import { pronunciasContextuaisSanta } from "./contextoSanta";
 import { aparar, concatenar, finalizar, nitidezS, reforcarFinal, silencio, timbre, volume } from "./audio";
 import { aplicarRegras, lerPronuncias, ortografiaBrasileira, partesComEnfase, tracosDePortugal, trocarPalavras } from "./regras";
 import type { Motor, ParamsFrase } from "./motores";
@@ -223,8 +224,10 @@ export async function falar(
     // primeiro as pronúncias da pessoa (valem mais que a lista do projeto), depois a lista
     const p = trocarPalavras(t, pessoais);
     if (p !== t) corrigidos.add("pronúncia personalizada");
-    const e = brasileiro >= 1 ? ortografiaBrasileira(p) : p;
-    if (e !== p) corrigidos.add("vogal tônica de Portugal");
+    const c = brasileiro >= 1 && kokoro && a.voz === "kokoro-santa" ? pronunciasContextuaisSanta(p, pessoais) : p;
+    if (c !== p) corrigidos.add("homógrafo pelo contexto");
+    const e = brasileiro >= 1 ? ortografiaBrasileira(c) : c;
+    if (e !== c) corrigidos.add("vogal tônica de Portugal");
     return e;
   } : undefined;
   // Phonon lê o texto: só as pronúncias da pessoa valem (a lista do projeto é para o espeak, que

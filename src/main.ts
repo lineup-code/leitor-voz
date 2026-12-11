@@ -4,12 +4,12 @@ import { ENERGIAS, ENTONACOES, IDADES, idadeLabel, resumoPerfil, RITMOS, SEXOS }
 import { novaPersona, personaInstruction } from "../shared/persona";
 import type { Analise, EngineId, EnginesInfo, Persona, Ritmo, VoiceOption } from "../shared/types";
 import { escolherVoz, GEMINI_VOICES, OPENAI_VOICES } from "../shared/voices";
-import { analyze, getElevenVoices, getEngines, setAccessCode, speak } from "./api";
+import { analyze, getElevenVoices, getEngines, modoSanta, setAccessCode, speak } from "./api";
 import { browserTtsAvailable, browserVoices, speakBrowser, stopBrowser } from "./browserTts";
 import { insertTag, renderHighlight, renderStrip } from "./editor";
 import { lerLocal, vozLocalDisponivel, type LeituraLocal } from "./local";
 import { montarTema } from "./tema";
-import { VOZES_LOCAIS } from "./localPersona";
+import { VOZES_LOCAIS, VOZ_LOCAL_PADRAO } from "./localPersona";
 import { montarAjustesLocais } from "./ajustesLocais";
 import * as store from "./store";
 import { abrirSugestao, type Campo } from "./sugestao";
@@ -156,7 +156,10 @@ function marcarRadio(name: string, value: string) {
 // =====================================================================
 // Motores e vozes
 // =====================================================================
+const homologacaoSanta = modoSanta();
+
 function motorDisponivel(id: EngineId): boolean {
+  if (homologacaoSanta && id !== "local") return false;
   if (id === "browser") return browserTtsAvailable();
   if (id === "local") return vozLocalDisponivel();
   return !!engines?.[id];
@@ -165,7 +168,7 @@ function motorDisponivel(id: EngineId): boolean {
 function renderMotores() {
   const ul = $("motores");
   ul.innerHTML = "";
-  for (const m of MOTORES) {
+  for (const m of homologacaoSanta ? MOTORES.filter(({ id }) => id === "local") : MOTORES) {
     const li = document.createElement("li");
     const ok = motorDisponivel(m.id);
     li.className = ok ? "ok" : "off";
@@ -189,7 +192,7 @@ function renderMotores() {
   $("acesso-wrap").hidden = !engines?.accessCodeRequired;
 
   selMotor.innerHTML = "";
-  for (const m of MOTORES) {
+  for (const m of homologacaoSanta ? MOTORES.filter(({ id }) => id === "local") : MOTORES) {
     const o = new Option(motorDisponivel(m.id) ? m.nome : `${m.nome} (${m.id === "local" ? "não roda neste navegador" : "sem chave configurada"})`, m.id);
     o.disabled = !motorDisponivel(m.id);
     selMotor.append(o);
@@ -199,12 +202,14 @@ function renderMotores() {
 async function vozesDoMotor(motor: EngineId): Promise<{ vozes: VoiceOption[]; auto: VoiceOption[]; nota: string }> {
   if (motor === "openai") return { vozes: OPENAI_VOICES, auto: OPENAI_VOICES, nota: "A personalidade, a idade e a entonação vão como instrução para a voz." };
   if (motor === "gemini") return { vozes: GEMINI_VOICES, auto: GEMINI_VOICES, nota: "O idioma é detectado pelo texto; a persona vai como estilo de cada trecho." };
-  if (motor === "local")
+  if (motor === "local") {
+    const vozes = homologacaoSanta ? VOZES_LOCAIS.filter(({ id }) => id === VOZ_LOCAL_PADRAO) : VOZES_LOCAIS;
     return {
-      vozes: VOZES_LOCAIS,
-      auto: VOZES_LOCAIS,
+      vozes,
+      auto: vozes,
       nota: "Gerada no seu aparelho, sem serviço externo. Na primeira vez a voz é baixada (63 a 92 MB); depois fica guardada e funciona até sem internet. Só há vozes masculinas.",
     };
+  }
   if (motor === "browser") {
     const { todas, portugues } = await browserVoices();
     return {
@@ -281,7 +286,10 @@ function preencherForm() {
   marcarRadio("energia", ativa.energia);
   ritmo.value = String(ativa.ritmo);
   vozAuto.checked = ativa.vozAuto;
-  if (!motorDisponivel(ativa.motor)) ativa.motor = motorDisponivel("local") ? "local" : "browser";
+  if (homologacaoSanta) {
+    ativa.motor = "local";
+    ativa.voz = VOZ_LOCAL_PADRAO;
+  } else if (!motorDisponivel(ativa.motor)) ativa.motor = motorDisponivel("local") ? "local" : "browser";
   selMotor.value = ativa.motor;
   $("so-eleven").hidden = ativa.motor !== "elevenlabs";
   $("so-local").hidden = ativa.motor !== "local";
@@ -646,13 +654,15 @@ btnSugerir.addEventListener("click", async () => {
 // Código de acesso e início
 // =====================================================================
 const inputAcesso = $<HTMLInputElement>("acesso");
-inputAcesso.value = store.loadCode();
-setAccessCode(inputAcesso.value);
-inputAcesso.addEventListener("input", () => {
+if (!homologacaoSanta) {
+  inputAcesso.value = store.loadCode();
   setAccessCode(inputAcesso.value);
-  store.saveCode(inputAcesso.value);
-  elevenVoices = null;
-});
+  inputAcesso.addEventListener("input", () => {
+    setAccessCode(inputAcesso.value);
+    store.saveCode(inputAcesso.value);
+    elevenVoices = null;
+  });
+}
 
 // A barra fixa de baixo muda de altura (player, mensagens, quebra de linha): reserva o espaço exato
 const barra = document.querySelector<HTMLElement>(".console")!;
@@ -665,10 +675,15 @@ async function iniciar() {
   montarOpcoes();
   ta.value = store.loadText() ?? TEXTO_EXEMPLO;
   atualizarEditor();
-  engines = await getEngines();
-  if (!engines) setStatus("Servidor fora do ar: só a voz do navegador e a análise rápida estão disponíveis.", "erro");
+  if (homologacaoSanta) {
+    if (!vozLocalDisponivel()) setStatus("Este navegador não consegue gerar a voz Santa localmente.", "erro");
+    else setStatus("Homologação da Santa: geração local, sem serviços de voz remotos.");
+  } else {
+    engines = await getEngines();
+    if (!engines) setStatus("Servidor fora do ar: vozes locais disponíveis conforme suporte do navegador, além da análise rápida.", "erro");
+  }
   renderMotores();
-  migrarParaVozLocal();
+  if (!homologacaoSanta) migrarParaVozLocal();
   renderListaPersonas();
   preencherForm();
 }

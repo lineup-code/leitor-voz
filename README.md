@@ -6,6 +6,10 @@ App web que lê textos com vozes naturais. Você define **quem lê** (sexo da vo
 - **Backend:** Cloudflare Worker em TypeScript, que guarda as chaves das APIs e serve o site
 - **Motores de voz:** **Voz local** (grátis, gerada no próprio aparelho, sem conta nem chave), OpenAI, ElevenLabs, Google Gemini e a voz do navegador (grátis, para testes)
 
+## Homologação de dicção da Santa
+
+O [protocolo da Santa](docs/santa/protocolo.md) descreve a revisão de regras e a escuta humana, sem agentes na execução da voz. Use `npm run build:santa` e `npm run preview:santa` para uma prévia local sem API. A configuração separada `wrangler.santa.jsonc` é para o ambiente de homologação; não use a configuração de produção nesse fluxo.
+
 ## Publicar pelo GitHub (sem linha de comando)
 
 O projeto é publicado pelo **Workers Builds** da Cloudflare: você conecta o repositório do GitHub ao Worker uma vez, e a cada push na branch principal a Cloudflare instala as dependências, roda os testes, gera o site e publica. Você não precisa rodar `wrangler` no seu computador.

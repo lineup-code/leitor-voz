@@ -1,0 +1,175 @@
+{
+  "versao": 1,
+  "base": "1ac3ce111466ca1d53fc7189c190667887da219e",
+  "voz": "kokoro-santa",
+  "casos": [
+    {
+      "id": "R01",
+      "grupo": "regressao",
+      "frase": "A expectativa era boa, mas o plano mudou.",
+      "alvo": "expectativa",
+      "observacao": "Preservar o ê fechado registrado na sílaba alvo."
+    },
+    {
+      "id": "R02",
+      "grupo": "regressao",
+      "frase": "Você viu quando a encomenda chegou?",
+      "alvo": "chegou",
+      "observacao": "Preservar o che átono fechado, sem engolir a vogal."
+    },
+    {
+      "id": "R03",
+      "grupo": "regressao",
+      "frase": "A caixa ficou ligada à tomada.",
+      "alvo": "ligada à",
+      "observacao": "Manter o a final audível na ligação."
+    },
+    {
+      "id": "R04",
+      "grupo": "regressao",
+      "frase": "Cheguei cedo porque a rua estava vazia.",
+      "alvo": "porque",
+      "observacao": "Preservar o quê fechado na conjunção, conforme referência."
+    },
+    {
+      "id": "R05",
+      "grupo": "regressao",
+      "frase": "Por que a janela ficou aberta?",
+      "alvo": "por que",
+      "observacao": "Manter a distinção da forma interrogativa."
+    },
+    {
+      "id": "R06",
+      "grupo": "regressao",
+      "frase": "Ela trabalha com o filho mais velho.",
+      "alvo": "filho",
+      "observacao": "Preservar o lh audível sem modificar o timbre."
+    },
+    {
+      "id": "R07",
+      "grupo": "regressao",
+      "frase": "O motorista estacionou o automóvel cedo.",
+      "alvo": "automóvel",
+      "observacao": "Manter o final -vel e a distinção de acento já registrada."
+    },
+    {
+      "id": "R08",
+      "grupo": "regressao",
+      "frase": "Volto amanhã, mas hoje vou sozinho.",
+      "alvo": "volto",
+      "observacao": "Manter o ó aberto já registrado."
+    },
+    {
+      "id": "I01",
+      "grupo": "investigacao",
+      "frase": "O transporte trouxe três caixas para a sala.",
+      "alvo": "transporte",
+      "observacao": "Observar clareza das consoantes na fala corrida; não presumir erro."
+    },
+    {
+      "id": "I02",
+      "grupo": "investigacao",
+      "frase": "A pasta estava sobre a prateleira perto da porta.",
+      "alvo": "prateleira",
+      "observacao": "Observar se as sílabas internas permanecem audíveis."
+    },
+    {
+      "id": "I03",
+      "grupo": "investigacao",
+      "frase": "Na quarta-feira, às sete e quinze, começa a reunião.",
+      "alvo": "sete e quinze",
+      "observacao": "Observar separação e inteligibilidade dos números."
+    },
+    {
+      "id": "I04",
+      "grupo": "investigacao",
+      "frase": "A revisão do documento terminou durante a viagem.",
+      "alvo": "revisão",
+      "observacao": "Observar vogal pré-tônica e tônica com a persona fixa."
+    },
+    {
+      "id": "I05",
+      "grupo": "investigacao",
+      "frase": "O protocolo, depois da conferência, chegou ao escritório.",
+      "alvo": "protocolo",
+      "observacao": "Observar clareza antes da pausa sem julgar sotaque."
+    },
+    {
+      "id": "I06",
+      "grupo": "investigacao",
+      "frase": "Você conseguiu confirmar a próxima apresentação?",
+      "alvo": "próxima",
+      "observacao": "Observar tônica em pergunta de frase longa."
+    },
+    {
+      "id": "I07",
+      "grupo": "investigacao",
+      "frase": "Trouxe o mapa, as chaves e o registro da oficina.",
+      "alvo": "as chaves",
+      "observacao": "Observar o encontro de palavras sem exigir pausa artificial."
+    },
+    {
+      "id": "I08",
+      "grupo": "investigacao",
+      "frase": "No fim do ensaio, o grupo repetiu a última passagem.",
+      "alvo": "passagem",
+      "observacao": "Observar se o final da frase mantém a última palavra compreensível."
+    },
+    {
+      "id": "C01",
+      "grupo": "controle",
+      "frase": "O candidato ficou expectante durante a conversa.",
+      "alvo": "expectante",
+      "observacao": "Não estender automaticamente a correção de expectativa."
+    },
+    {
+      "id": "C02",
+      "grupo": "controle",
+      "frase": "Eu chego antes de o portão abrir.",
+      "alvo": "chego",
+      "observacao": "Não aplicar uma regra de che átono a uma tônica."
+    },
+    {
+      "id": "C03",
+      "grupo": "controle",
+      "frase": "A equipe vai à praça depois da aula.",
+      "alvo": "vai à",
+      "observacao": "Não inserir uma vogal extra se a ligação já estiver clara."
+    },
+    {
+      "id": "C04",
+      "grupo": "controle",
+      "frase": "A família chegou de manhã e arrumou a sala.",
+      "alvo": "família",
+      "observacao": "Não aplicar a regra de lh a uma palavra sem lh."
+    },
+    {
+      "id": "C05",
+      "grupo": "controle",
+      "frase": "O papel ficou no balcão do hotel.",
+      "alvo": "hotel",
+      "observacao": "Preservar o final tônico, distinto de -vel átono."
+    },
+    {
+      "id": "C06",
+      "grupo": "controle",
+      "frase": "A criança voltou depois do recreio.",
+      "alvo": "voltou",
+      "observacao": "Não aplicar automaticamente a abertura de volto a voltou."
+    },
+    {
+      "id": "C07",
+      "grupo": "controle",
+      "frase": "O aspecto da pintura mudou com a iluminação.",
+      "alvo": "aspecto",
+      "observacao": "Não estender a correção de expectativa a aspecto."
+    },
+    {
+      "id": "C08",
+      "grupo": "controle",
+      "frase": "Você sabe o porquê daquela decisão?",
+      "alvo": "porquê",
+      "observacao": "Preservar a forma substantivada e não confundi-la com por que."
+    }
+  ]
+}

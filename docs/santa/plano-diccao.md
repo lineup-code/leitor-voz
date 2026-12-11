@@ -1,4 +1,4 @@
-# Plano de dicção da Santa · LV-TECH-01 v2.3
+# Plano de dicção da Santa · LV-TECH-01 v2.4
 
 ## Objetivo e limites
 
@@ -32,6 +32,10 @@ Aplicar a [auditoria de configuração e áudio](auditoria-audio.md) antes de ro
 - Inspecionar três níveis: texto e fonemas produzidos; sinal (cortes, duração, energia/picos, F0 e pausas quando pertinentes); escuta da palavra em contexto. Formantes, espectrograma e ASR podem subsidiar, mas não provam naturalidade ou validade regional. Não dizer que foi escutado se só houve medição ou leitura dos fonemas.
 - A primeira escuta é cega quanto à hipótese. Pedir que a pessoa escreva o que ouviu, depois avalie clareza, adequação ao recorte e preservação da Santa. Randomizar ou alternar a ordem, manter velocidade/volume iguais e registrar melhor/igual/pior. Quando possível, incluir mais de um ouvinte familiarizado com RJ e SP.
 - Etiquetar: **não confirmado**, **variante válida**, **defeito reproduzido**, **prévia aprovada**, **corrigido e revalidado**. Um alvo só vira mudança de regra após melhora audível e aprovação humana, sem piora dos controles e sem mudança indesejada nos outros recortes.
+
+## Controle de significado
+
+Consulte o [protocolo contextual](diccao-contextual.md). A aprovação de uma realização não autoriza usar a mesma vogal para todos os sentidos escritos da mesma forma.
 
 ## Áudios antes da mudança em regra
 

@@ -10,9 +10,10 @@
 ## Como trabalhar
 1. Leia [o protocolo](docs/santa/protocolo.md) e abra uma ficha do backlog; fixe commit-base, alvo, controles, arquivos e critérios de aceite.
 2. Antes de entregar WAV, siga o [protocolo de rastreabilidade](docs/santa/auditoria-audio.md): use a referência limpa, compare o pedido efetivo de síntese e confira o contraste observado. Não infira a configuração pelo nome do arquivo.
-3. Procure a regra vigente e seus testes antes de propor outra. Para palavra isolada, considere o dicionário da persona primeiro. Para padrão confirmado, use regra contextual com casos positivos e negativos e restrinja a Santa quando pertinente.
-4. Use Node 22 conforme `.node-version`, `npm ci` e `npm run build`. No modo de homologação, rode também `npm run build:santa`. Não use chaves.
-5. Entregue diff pequeno, testes executados, limites da validação e instruções de A/B; não marque um item de dicção como aceito sem resultado humano escrito.
+3. Para homógrafos, nunca aprovar substituição global. Exija exemplos para cada sentido, um caso ambíguo, controle de preferência pessoal e a matriz padrão/RJ/SP, conforme o [protocolo contextual](docs/santa/diccao-contextual.md).
+4. Procure a regra vigente e seus testes antes de propor outra. Para palavra isolada, considere o dicionário da persona primeiro. Para padrão confirmado, use regra contextual com casos positivos e negativos e restrinja a Santa quando pertinente.
+5. Use Node 22 conforme `.node-version`, `npm ci` e `npm run build`. No modo de homologação, rode também `npm run build:santa`. Não use chaves.
+6. Entregue diff pequeno, testes executados, limites da validação e instruções de A/B; não marque um item de dicção como aceito sem resultado humano escrito.
 
 ## Entregas e papéis
 - Coordenação: escopo, estado, decisões e autorização de cada etapa.

@@ -1,4 +1,4 @@
-# Protocolo da Santa | LV-TECH-01 v2.3
+# Protocolo da Santa | LV-TECH-01 v2.4
 
 ## Controle do ciclo
 
@@ -37,6 +37,10 @@ Estados: **proposto → confirmado por escuta → em implementação → aguarda
 
 Use o [protocolo de auditoria de áudio](auditoria-audio.md) em gravações novas e regravações. A referência do laboratório não é um atestado de que uma persona customizada no leitor tem os mesmos parâmetros.
 
+## Controle de significado
+
+Consulte o [protocolo contextual](diccao-contextual.md). A aprovação de uma realização não autoriza usar a mesma vogal para todos os sentidos escritos da mesma forma.
+
 ## Ponto de partida
 
-Referência original: `1ac3ce111466ca1d53fc7189c190667887da219e`. Nesta etapa não se altera dicção, voz padrão de produção, modelo, provedores ou CI externo. O primeiro ajuste de dicção depende de um caso confirmado e de amostras prévias aprovadas. O leitor e o laboratório de homologação têm persistência própria; em um perfil novo, ambos os painéis começam na Santa aprovada.
+Referência original: `1ac3ce111466ca1d53fc7189c190667887da219e`. A v2.4 implementa na branch de revisão os contrastes contextuais que passaram pela escuta. A voz padrão, o modelo, os provedores, a produção e o CI externo não foram alterados. Ajustes novos dependem de caso confirmado e prévia aprovada. O leitor e o laboratório de homologação têm persistência própria; em um perfil novo, ambos os painéis começam na Santa aprovada.

@@ -28,10 +28,10 @@ Estados: **proposto → confirmado por escuta → em implementação → aguarda
 ## Homologação no navegador, sem alterar o leitor principal
 
 1. Localmente: `npm ci`, `npm run build:santa`, `npm run preview:santa`. O build local gera `dist-santa/`; o leitor está em `/` e o laboratório em `/laboratorio.html`.
-2. Online, após aprovação humana: use o **Worker existente leitor-voz**, ligado ao GitHub pelo Workers Builds. A publicação continua pela branch `main` com `npm run build` e `npx wrangler deploy`; não crie outro Worker, não altere credenciais nem publique candidatos não aprovados.
+2. Online: abra um PR a partir de uma branch de revisão. Use o link da **prévia do PR** pelo Workers Builds do Worker existente `leitor-voz` (`npm run build` e `npx wrangler preview`). Confirme que o link serve o commit do PR, não a versão de produção. Não crie outro Worker, não altere credenciais e não publique áudios de teste.
 3. Abra **Laboratório de voz → Testar a Santa**, ou `/laboratorio?modo=santa`. Sem o parâmetro, o laboratório completo continua igual. O modo guarda texto, tema e ajustes separadamente; os arquivos do modelo podem ser reutilizados do cache. A API do leitor principal não muda, mas este modo não a usa.
 4. Aceite técnico: verificar em Edge e Chrome no Windows o HTTPS, os cabeçalhos COOP/COEP, a carga de WASM/modelo e a exportação de WAV. Registrar commit, primeira carga e cache; confirmar na aba Rede que não há chamadas de análise ou síntese remota. Downloads do modelo não são chamadas de síntese.
-5. Na bancada, os agentes podem gerar e analisar áudios sintéticos com o motor local. Na leitura da Santa não há agentes; a audição e a decisão final são humanas. O link público de escuta não é um ambiente privado. Use somente frases sintéticas.
+5. Na bancada, os agentes podem gerar e analisar áudios sintéticos com o motor local. Na leitura da Santa não há agentes. Após a escuta aprovada, a verificação técnica da prévia e a autorização de integração, mescle o PR em `main`; o Worker publica com `npm run build` e `npx wrangler deploy`. Verifique a versão ativa. O link público da prévia não é privado: use apenas frases sintéticas.
 
 ## Rastreabilidade de áudio
 

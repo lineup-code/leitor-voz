@@ -25,13 +25,13 @@ Estados: **proposto → confirmado por escuta → em implementação → aguarda
 - A comparação é livre de interface: casos em lote ou painéis do laboratório. Agentes podem produzir e analisar WAVs sintéticos em bancada isolada, seguindo o [plano de dicção](plano-diccao.md). O revisor humano alterna a ordem e valida alvo, identidade e controles. A aprovação do candidato precisa vir antes da mudança em regra de produção.
 - O build não certifica dicção. Preserve o que já passa em `src/lab/pronuncia.test.ts` e `src/lab/regras.test.ts`; não altere um teste para acomodar uma regressão.
 
-## Homologação no navegador, sem produção
+## Homologação no navegador, sem alterar o leitor principal
 
-1. Localmente: `npm ci`, `npm run build:santa`, `npm run preview:santa`. O build gera `dist-santa/`; o leitor está em `/` e o laboratório em `/laboratorio.html`.
-2. Após aprovação separada, usar um Worker exclusivo **leitor-voz-homologacao**. Conectar somente este repositório no Workers Builds e selecionar **homologacao-santa** como branch de deploy desse Worker. Não reutilizar produção, chaves, domínio ou merges da main. Desligar builds de outras branches neste Worker se não forem necessários.
-3. No Workers Builds desse ambiente: comando de build `npm run build:santa`; deploy `npx wrangler deploy --config wrangler.santa.jsonc`. A configuração de homologação é só Static Assets, sem script de API. A configuração normal permanece independente.
-4. Aceite técnico em Edge e Chrome no Windows: abrir as duas páginas em HTTPS; verificar os cabeçalhos COOP/COEP e a carga de WASM/modelo; registrar commit, primeira carga e cache; confirmar na aba Rede que não há chamadas de análise/síntese remotas. Downloads binários do modelo não são chamadas de síntese. Se faltar isolamento ou o modelo não carregar, não aprovar a escuta.
-5. A geração normal da Santa continua local e sem agentes. Em bancada de desenvolvimento, agentes podem acionar o motor local para o piloto sintético; a audição e decisão final são humanas. Sem publicação, a validação da URL online fica pendente. Links de homologação podem ser públicos; use somente frases sintéticas.
+1. Localmente: `npm ci`, `npm run build:santa`, `npm run preview:santa`. O build local gera `dist-santa/`; o leitor está em `/` e o laboratório em `/laboratorio.html`.
+2. Online, após aprovação humana: use o **Worker existente leitor-voz**, ligado ao GitHub pelo Workers Builds. A publicação continua pela branch `main` com `npm run build` e `npx wrangler deploy`; não crie outro Worker, não altere credenciais nem publique candidatos não aprovados.
+3. Abra **Laboratório de voz → Testar a Santa**, ou `/laboratorio?modo=santa`. Sem o parâmetro, o laboratório completo continua igual. O modo guarda texto, tema e ajustes separadamente; os arquivos do modelo podem ser reutilizados do cache. A API do leitor principal não muda, mas este modo não a usa.
+4. Aceite técnico: verificar em Edge e Chrome no Windows o HTTPS, os cabeçalhos COOP/COEP, a carga de WASM/modelo e a exportação de WAV. Registrar commit, primeira carga e cache; confirmar na aba Rede que não há chamadas de análise ou síntese remota. Downloads do modelo não são chamadas de síntese.
+5. Na bancada, os agentes podem gerar e analisar áudios sintéticos com o motor local. Na leitura da Santa não há agentes; a audição e a decisão final são humanas. O link público de escuta não é um ambiente privado. Use somente frases sintéticas.
 
 ## Rastreabilidade de áudio
 

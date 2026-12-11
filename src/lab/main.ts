@@ -1,4 +1,4 @@
-import { chavePersistencia, modoSanta } from "../modoSanta";
+import { chavePersistencia, modoSantaLaboratorio } from "../modoSanta";
 import { montarTema } from "../tema";
 import { ajustesIniciaisLaboratorio, aplicarPredefinicaoLaboratorio, PADRAO, PREDEFINICOES, TEXTOS_EXEMPLO, type Ajustes } from "./ajustes";
 import { wav, type Metricas } from "./audio";
@@ -10,8 +10,8 @@ import MotorWorker from "./motor.worker?worker";
 
 type Lado = "a" | "b";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const homologacaoSanta = modoSanta();
-const CHAVE = chavePersistencia("lab-voz:v1");
+const homologacaoSanta = modoSantaLaboratorio(location.search);
+const CHAVE = chavePersistencia("lab-voz:v1", homologacaoSanta);
 
 // ------------------------------------------------------------------ estado
 interface Resultado {
@@ -366,10 +366,21 @@ $("gerar-ambas").addEventListener("click", () => {
   gerar("a");
   gerar("b");
 });
-$("limpar").addEventListener("click", async () => {
-  await limparCache();
-  $("limpar").textContent = "Vozes apagadas. Serão baixadas de novo no próximo uso.";
-});
+if (homologacaoSanta) {
+  $("titulo-lab").textContent = "Laboratório da Santa";
+  $("descricao-lab").textContent = "Compare a pronúncia da Santa em padrão, paulistano ou carioca. A voz é gerada neste navegador.";
+  const link = $<HTMLAnchorElement>("alternar-lab");
+  link.href = location.pathname;
+  link.textContent = "Laboratório completo";
+  link.hidden = import.meta.env.MODE === "santa";
+  // O cache dos arquivos do modelo é compartilhado; não o apague no modo de escuta.
+  $("limpar").hidden = true;
+} else {
+  $("limpar").addEventListener("click", async () => {
+    await limparCache();
+    $("limpar").textContent = "Vozes apagadas. Serão baixadas de novo no próximo uso.";
+  });
+}
 
 // ------------------------------------------------------------------ arquivos do Phonon
 $<HTMLAnchorElement>("phonon-link-modelo").href = PHONON_MODELO_HF;
@@ -462,4 +473,4 @@ montarTomada("b");
 preencher("a");
 preencher("b");
 
-montarTema();
+montarTema(homologacaoSanta);

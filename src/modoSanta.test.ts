@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { chavePersistencia } from "./modoSanta";
+import { chavePersistencia, modoSanta, modoSantaLaboratorio } from "./modoSanta";
 import { loadText, saveText } from "./store";
 import { ajustesIniciaisLaboratorio, aplicarPredefinicao, aplicarPredefinicaoLaboratorio, PADRAO, referenciaSantaLaboratorio } from "./lab/ajustes";
 
@@ -9,6 +9,18 @@ afterEach(() => {
 });
 
 describe("homologação Santa", () => {
+  it("ativa a Santa pela URL só no laboratório, sem trocar o modo do leitor", () => {
+    vi.stubEnv("MODE", "production");
+    expect(modoSantaLaboratorio("?modo=santa")).toBe(true);
+    expect(modoSantaLaboratorio("")).toBe(false);
+    expect(modoSantaLaboratorio("?modo=outro")).toBe(false);
+    expect(modoSanta()).toBe(false);
+    expect(chavePersistencia("lab-voz:v1", modoSantaLaboratorio("?modo=santa"))).toBe("homologacao-santa:lab-voz:v1");
+    expect(chavePersistencia("lab-voz:v1", modoSantaLaboratorio(""))).toBe("lab-voz:v1");
+    vi.stubEnv("MODE", "santa");
+    expect(modoSantaLaboratorio("")).toBe(true);
+  });
+
   it("começa os dois lados na referência aprovada", () => {
     const ref = aplicarPredefinicao(PADRAO, "referencia");
     expect(ajustesIniciaisLaboratorio(true, "a")).toEqual(ref);

@@ -2,10 +2,10 @@
 
 ## Escopo e autorizações
 - O ciclo atual melhora a dicção pt-BR da voz local Santa (`kokoro-santa`). Preserve timbre, prosódia aprovada, regras já aceitas e outras vozes.
-- Agentes trabalham com código, frases sintéticas, fonemas, testes determinísticos e anotações escritas. Não gerar, tocar, ouvir, enviar ou receber áudio; não executar ações que iniciem a síntese. É permitido verificar build e páginas sem iniciar leitura.
-- Escuta A/B, aceitação da dicção e autorização de deploy são humanas. Não confundir testes verdes com aprovação auditiva.
+- Agentes podem gerar em lote, ouvir quando houver recurso de análise de áudio, medir e comparar WAVs sintéticos autorizados pela nova [matriz de dicção](docs/santa/plano-diccao.md), somente em ambiente isolado de desenvolvimento. Não inserir agentes, serviços de voz remotos ou LLMs no fluxo de leitura da Santa. Não testar com textos privados ou gravações não autorizadas.
+- O teste pode comparar qualquer conjunto de amostras; os painéis A/B não são requisito. Agentes emitem um parecer técnico. Aceite da pronúncia, aprovação para alterar regras e autorização de deploy são humanos.
 - Trabalhe em branch de revisão. Sem push direto à main, merge, deploy, chaves, acesso administrativo ou alteração de configurações de serviços sem autorização específica.
-- Não guardar áudio, texto privado ou credenciais no GitHub, em logs ou em contexto de agentes. Não chamar APIs de IA/voz nem usar dados pessoais para os testes.
+- Não guardar WAVs, textos privados ou credenciais no GitHub ou em logs. Entregar só as amostras sintéticas autorizadas em anexo privado, com manifesto. Não usar APIs externas de síntese nem dados pessoais para os testes.
 
 ## Como trabalhar
 1. Leia [o protocolo](docs/santa/protocolo.md) e abra uma ficha do backlog; fixe commit-base, alvo, controles, arquivos e critérios de aceite.
@@ -16,5 +16,5 @@
 ## Entregas e papéis
 - Coordenação: escopo, estado, decisões e autorização de cada etapa.
 - Codex, quando acionado: uma família de alteração por tarefa, testes e diff revisável; sem credenciais de publicação.
-- Work, quando útil: organizar casos e notas escritas em lotes; não precisa acessar áudio, produção ou dados privados.
+- Work, quando útil: organizar casos, referências e evidências do piloto; analisar áudio sintético autorizado quando a ferramenta suportar, sem acesso a produção ou dados privados.
 - Revisão humana: decide sobre escuta, promoção para homologação e publicação.

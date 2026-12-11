@@ -4,11 +4,12 @@ import { ENERGIAS, ENTONACOES, IDADES, idadeLabel, resumoPerfil, RITMOS, SEXOS }
 import { novaPersona, personaInstruction } from "../shared/persona";
 import type { Analise, EngineId, EnginesInfo, Persona, Ritmo, VoiceOption } from "../shared/types";
 import { escolherVoz, GEMINI_VOICES, OPENAI_VOICES } from "../shared/voices";
-import { analyze, getElevenVoices, getEngines, modoSanta, setAccessCode, speak } from "./api";
+import { analyze, getElevenVoices, getEngines, setAccessCode, speak } from "./api";
 import { browserTtsAvailable, browserVoices, speakBrowser, stopBrowser } from "./browserTts";
 import { insertTag, renderHighlight, renderStrip } from "./editor";
 import { lerLocal, vozLocalDisponivel, type LeituraLocal } from "./local";
 import { montarTema } from "./tema";
+import { modoSanta } from "./modoSanta";
 import { VOZES_LOCAIS, VOZ_LOCAL_PADRAO } from "./localPersona";
 import { montarAjustesLocais } from "./ajustesLocais";
 import * as store from "./store";

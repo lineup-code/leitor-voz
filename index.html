@@ -10,7 +10,7 @@
     <script>
       // tema salvo (ou o do sistema) antes de desenhar a página
       try {
-        var t = localStorage.getItem("leitor-voz:tema");
+        var t = localStorage.getItem("%MODE%" === "santa" ? "homologacao-santa:leitor-voz:tema" : "leitor-voz:tema");
         if (t !== "claro" && t !== "noturno") t = matchMedia("(prefers-color-scheme: dark)").matches ? "noturno" : "claro";
         document.documentElement.dataset.tema = t;
       } catch (e) {}

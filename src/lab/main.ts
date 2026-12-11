@@ -1,5 +1,6 @@
+import { chavePersistencia, modoSanta } from "../modoSanta";
 import { montarTema } from "../tema";
-import { aplicarPredefinicao, PADRAO, PREDEFINICOES, TEXTOS_EXEMPLO, type Ajustes } from "./ajustes";
+import { ajustesIniciaisLaboratorio, aplicarPredefinicao, PADRAO, PREDEFINICOES, TEXTOS_EXEMPLO, type Ajustes } from "./ajustes";
 import { wav, type Metricas } from "./audio";
 import { DOADORES, PHONON_MODELO_HF, PHONON_VOZES_HF, VOZES, vozPorId } from "./catalogo";
 import { apagarArquivos, baixarDoHub, estadoArquivos, faltando, guardarArquivos } from "./phonon";
@@ -9,7 +10,8 @@ import MotorWorker from "./motor.worker?worker";
 
 type Lado = "a" | "b";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const CHAVE = "lab-voz:v1";
+const homologacaoSanta = modoSanta();
+const CHAVE = chavePersistencia("lab-voz:v1");
 
 // ------------------------------------------------------------------ estado
 interface Resultado {
@@ -23,8 +25,8 @@ const salvo = ler();
 // vozes que saíram do catálogo voltam para a padrão
 for (const l of ["a", "b"] as const) if (salvo?.[l]?.voz && !VOZES.some((v) => v.id === salvo[l]!.voz)) delete salvo[l]!.voz;
 const estado: { a: Ajustes; b: Ajustes; texto: string; resultado: Partial<Record<Lado, Resultado>> } = {
-  a: { ...PADRAO, ...salvo?.a },
-  b: { ...PADRAO, voz: "piper-faber", ...salvo?.b },
+  a: ajustesIniciaisLaboratorio(homologacaoSanta, "a", salvo?.a),
+  b: ajustesIniciaisLaboratorio(homologacaoSanta, "b", salvo?.b),
   texto: salvo?.texto ?? TEXTOS_EXEMPLO[0].texto,
   resultado: {},
 };
@@ -138,7 +140,7 @@ function montarTomada(lado: Lado) {
     </div>
     <label class="campo">
       <span>Voz</span>
-      <select class="voz">${opcoesVoz("piper", "Piper (português do Brasil)")}${opcoesVoz("kokoro", "Kokoro")}${opcoesVoz("phonon", "Phonon (português do Brasil, uso não comercial)")}</select>
+      <select class="voz">${homologacaoSanta ? '<option value="kokoro-santa">Santa</option>' : opcoesVoz("piper", "Piper (português do Brasil)") + opcoesVoz("kokoro", "Kokoro") + opcoesVoz("phonon", "Phonon (português do Brasil, uso não comercial)")}</select>
       <small class="voz-detalhe"></small>
     </label>
     <div class="controles">
@@ -189,7 +191,7 @@ function montarTomada(lado: Lado) {
     }),
   );
   sel(lado, "voz").addEventListener("change", (e) => {
-    estado[lado].voz = (e.target as HTMLSelectElement).value;
+    estado[lado].voz = homologacaoSanta ? "kokoro-santa" : (e.target as HTMLSelectElement).value;
     preencher(lado);
     salvar();
   });
@@ -211,7 +213,7 @@ function montarTomada(lado: Lado) {
   });
   el.querySelector(".gerar")!.addEventListener("click", () => gerar(lado));
   el.querySelector(".restaurar")!.addEventListener("click", () => {
-    estado[lado] = { ...PADRAO, voz: estado[lado].voz };
+    estado[lado] = homologacaoSanta ? ajustesIniciaisLaboratorio(true, lado) : { ...PADRAO, voz: estado[lado].voz };
     preencher(lado);
     salvar();
   });

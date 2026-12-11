@@ -85,6 +85,12 @@ export function aplicarPredefinicao(atual: Ajustes, id: string): Ajustes {
   return p ? { ...atual, ...p.ajustes } : atual;
 }
 
+/** A homologação começa na referência aprovada e só admite a voz Santa. */
+export function ajustesIniciaisLaboratorio(santa: boolean, lado: "a" | "b", salvo?: Partial<Ajustes>): Ajustes {
+  const base = santa ? aplicarPredefinicao(PADRAO, "referencia") : { ...PADRAO, ...(lado === "b" ? { voz: "piper-faber" } : {}) };
+  return { ...base, ...salvo, ...(santa ? { voz: "kokoro-santa" } : {}) };
+}
+
 export const TEXTOS_EXEMPLO: { id: string; nome: string; texto: string }[] = [
   {
     id: "aula", nome: "Aula de dança",

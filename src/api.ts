@@ -1,6 +1,6 @@
 import type { Analise, EnginesInfo, SpeakRequest, VoiceOption } from "../shared/types";
 
-export const modoSanta = () => import.meta.env.MODE === "santa";
+import { modoSanta } from "./modoSanta";
 
 function fetchApi(url: string, init?: RequestInit): Promise<Response> {
   if (modoSanta()) return Promise.reject(new Error("Serviços remotos desativados na homologação da Santa."));

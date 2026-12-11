@@ -8,7 +8,7 @@ App web que lê textos com vozes naturais. Você define **quem lê** (sexo da vo
 
 ## Homologação de dicção da Santa
 
-O [protocolo da Santa](docs/santa/protocolo.md) descreve a revisão de regras e a escuta humana. O [plano de dicção](docs/santa/plano-diccao.md) permite testes de áudio por agentes em bancada, sem agentes na execução da voz para usuários. Use `npm run build:santa` e `npm run preview:santa` para uma prévia local sem API. A configuração separada `wrangler.santa.jsonc` é para o ambiente de homologação; não use a configuração de produção nesse fluxo.
+O [protocolo da Santa](docs/santa/protocolo.md) descreve a revisão de regras e a escuta humana. O [plano de dicção](docs/santa/plano-diccao.md) permite testes de áudio por agentes em bancada, sem agentes na execução da voz para usuários. Use `npm run build:santa` e `npm run preview:santa` para uma prévia local sem API. Online, use **Testar a Santa** no Laboratório de voz (rota `/laboratorio?modo=santa` do Worker existente `leitor-voz`). O modo usa somente a Santa local e mantém texto, ajustes e tema separados dos do laboratório normal. Não crie outro Worker nem configure chaves para este fluxo.
 
 ## Publicar pelo GitHub (sem linha de comando)
 

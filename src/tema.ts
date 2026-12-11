@@ -24,14 +24,14 @@ function aplicar(t: Tema, botao?: HTMLButtonElement | null): void {
 }
 
 /** Liga o botão de tema da página (id="tema"). */
-export function montarTema(): void {
+export function montarTema(santa?: boolean): void {
   const botao = document.querySelector<HTMLButtonElement>("#tema");
   aplicar(atual(), botao);
   botao?.addEventListener("click", () => {
     const t: Tema = atual() === "noturno" ? "claro" : "noturno";
     aplicar(t, botao);
     try {
-      localStorage.setItem(chavePersistencia(CHAVE), t);
+      localStorage.setItem(chavePersistencia(CHAVE, santa), t);
     } catch {
       /* navegador sem armazenamento: vale só nesta visita */
     }

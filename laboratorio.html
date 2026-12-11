@@ -10,7 +10,8 @@
     <script>
       // tema salvo (ou o do sistema) antes de desenhar a página
       try {
-        var t = localStorage.getItem("%MODE%" === "santa" ? "homologacao-santa:leitor-voz:tema" : "leitor-voz:tema");
+        var santa = "%MODE%" === "santa" || new URLSearchParams(location.search).get("modo") === "santa";
+        var t = localStorage.getItem(santa ? "homologacao-santa:leitor-voz:tema" : "leitor-voz:tema");
         if (t !== "claro" && t !== "noturno") t = matchMedia("(prefers-color-scheme: dark)").matches ? "noturno" : "claro";
         document.documentElement.dataset.tema = t;
       } catch (e) {}
@@ -35,8 +36,8 @@
           <rect x="24" y="13" width="4" height="6" rx="2" />
         </svg>
         <div>
-          <h1>Laboratório de voz</h1>
-          <p>Ajuste duas versões da mesma fala e compare. As vozes rodam no seu navegador, sem serviços pagos.</p>
+          <h1 id="titulo-lab">Laboratório de voz</h1>
+          <p id="descricao-lab">Ajuste duas versões da mesma fala e compare. As vozes rodam no seu navegador, sem serviços pagos.</p>
         </div>
       </div>
       <div class="topo-dir">
@@ -46,6 +47,7 @@
           <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
           <span class="btn-tema-rotulo">Noturno</span>
         </button>
+        <a class="voltar" id="alternar-lab" href="?modo=santa">Testar a Santa</a>
         <a class="voltar" href="/">Voltar ao leitor</a>
       </div>
     </header>

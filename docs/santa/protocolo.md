@@ -1,4 +1,4 @@
-# Protocolo da Santa | LV-TECH-01 v2.2
+# Protocolo da Santa | LV-TECH-01 v2.3
 
 ## Controle do ciclo
 
@@ -32,6 +32,10 @@ Estados: **proposto → confirmado por escuta → em implementação → aguarda
 3. No Workers Builds desse ambiente: comando de build `npm run build:santa`; deploy `npx wrangler deploy --config wrangler.santa.jsonc`. A configuração de homologação é só Static Assets, sem script de API. A configuração normal permanece independente.
 4. Aceite técnico em Edge e Chrome no Windows: abrir as duas páginas em HTTPS; verificar os cabeçalhos COOP/COEP e a carga de WASM/modelo; registrar commit, primeira carga e cache; confirmar na aba Rede que não há chamadas de análise/síntese remotas. Downloads binários do modelo não são chamadas de síntese. Se faltar isolamento ou o modelo não carregar, não aprovar a escuta.
 5. A geração normal da Santa continua local e sem agentes. Em bancada de desenvolvimento, agentes podem acionar o motor local para o piloto sintético; a audição e decisão final são humanas. Sem publicação, a validação da URL online fica pendente. Links de homologação podem ser públicos; use somente frases sintéticas.
+
+## Rastreabilidade de áudio
+
+Use o [protocolo de auditoria de áudio](auditoria-audio.md) em gravações novas e regravações. A referência do laboratório não é um atestado de que uma persona customizada no leitor tem os mesmos parâmetros.
 
 ## Ponto de partida
 

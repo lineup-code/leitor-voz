@@ -1,4 +1,4 @@
-# Plano de dicção da Santa · LV-TECH-01 v2.2
+# Plano de dicção da Santa · LV-TECH-01 v2.3
 
 ## Objetivo e limites
 
@@ -25,6 +25,8 @@ Não corrigir a escrita só para fabricar sotaque; se uma entrada fonética temp
 Começar com 6 a 8 casos curtos, cobrindo os três recortes. Para cada alvo: palavra isolada, frase curta, frase corrida, contexto em que o padrão não se aplica e, quando possível, exemplo inédito de validação. Não treinar ou calibrar no mesmo conjunto usado para aprovar a regra.
 
 ## Protocolo de teste e parecer
+
+Aplicar a [auditoria de configuração e áudio](auditoria-audio.md) antes de rotular qualquer arquivo; histórico e novas amostras têm controles separados.
 
 - Fixar voz/modelo, commit, navegador e controles aprovados (velocidade, pitch, entonação, estilo, pausas e ganho). Na rodada regional, variar só o sotaque; numa hipótese de dicção, variar só o alvo. Anotar perfil, frase, IPA esperado quando pertinente, trecho observado, variáveis, versão e checksum do WAV.
 - Inspecionar três níveis: texto e fonemas produzidos; sinal (cortes, duração, energia/picos, F0 e pausas quando pertinentes); escuta da palavra em contexto. Formantes, espectrograma e ASR podem subsidiar, mas não provam naturalidade ou validade regional. Não dizer que foi escutado se só houve medição ou leitura dos fonemas.

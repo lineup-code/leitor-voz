@@ -1,6 +1,6 @@
 import { chavePersistencia, modoSanta } from "../modoSanta";
 import { montarTema } from "../tema";
-import { ajustesIniciaisLaboratorio, aplicarPredefinicao, PADRAO, PREDEFINICOES, TEXTOS_EXEMPLO, type Ajustes } from "./ajustes";
+import { ajustesIniciaisLaboratorio, aplicarPredefinicaoLaboratorio, PADRAO, PREDEFINICOES, TEXTOS_EXEMPLO, type Ajustes } from "./ajustes";
 import { wav, type Metricas } from "./audio";
 import { DOADORES, PHONON_MODELO_HF, PHONON_VOZES_HF, VOZES, vozPorId } from "./catalogo";
 import { apagarArquivos, baixarDoHub, estadoArquivos, faltando, guardarArquivos } from "./phonon";
@@ -206,7 +206,7 @@ function montarTomada(lado: Lado) {
   sel(lado, "predef").addEventListener("change", (e) => {
     const s = e.target as HTMLSelectElement;
     if (!s.value) return;
-    estado[lado] = aplicarPredefinicao(estado[lado], s.value);
+    estado[lado] = aplicarPredefinicaoLaboratorio(estado[lado], s.value, homologacaoSanta);
     s.value = "";
     preencher(lado);
     salvar();

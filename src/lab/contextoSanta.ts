@@ -12,14 +12,27 @@ const MEMORIA = new Set(["sei", "sabe", "sabem", "sabia", "sabíamos", "sabiam",
 const EXPRESSAO_COR = new Set(["lápis", "caneta", "giz", "tinta", "corante", "tom", "tons", "pigmento", "pele", "cabelo", "camisa", "vestido", "parede"]);
 const CONTINUA_MEMORIA = new Set(["e", "mas", "a", "o", "as", "os", "toda", "todo", "até", "desde", "há", "faz", "sem", "também", "ainda", "hoje", "ontem", "agora"]);
 
+const ALVOS = new Set(["olho", "sede", "cor", "forma", "molho", "seca", "zelo", "fora", "cerca", "conserto"]);
+const NOME_MASC = new Set(["um", "meu", "seu", "este", "esse", "aquele", "do", "no", "pelo", "ao"]);
+const PREDICADO_CONSERTO = new Set(["ficou", "fica", "está", "estava", "custou", "custa", "foi", "será", "demorou", "atrasou", "começou", "terminou"]);
+const OBJETO = new Set(["o", "a", "os", "as", "um", "uma", "meu", "minha", "seu", "sua"]);
+const FEIXES = new Set(["chaves", "feno", "palha", "gravetos", "varas"]);
+const SECAR = new Set(["cabelo", "roupa", "roupas", "mão", "mãos", "toalha", "toalhas", "piso", "chão", "pratos", "louça"]);
+const CERCADORES = new Set(["polícia", "guarda", "equipe", "ela", "ele", "multidão", "exército"]);
+const PARTICIPIOS = new Set(["enviado", "enviada", "enviados", "enviadas", "avisado", "avisada", "avisados", "avisadas", "publicado", "publicada", "publicados", "publicadas", "aprovado", "aprovada", "aprovados", "aprovadas", "escolhido", "escolhida", "eleito", "eleita", "concluído", "concluída", "entregue", "feito", "feita", "visto", "vista", "preso", "presa"]);
+
+function primeiraPessoa(a: string[]): boolean {
+  let sujeito = a.length - 1;
+  while (sujeito >= 0 && ADVERBIO.has(a[sujeito])) sujeito--;
+  return a[sujeito] === "eu" && a.length - 1 - sujeito <= 3;
+}
+
 function alvo(w: string, a: string[], b: string[]): string | undefined {
   const anterior = a.at(-1);
   const ultimo = anterior ?? "";
   switch (w) {
     case "olho": {
-      let sujeito = a.length - 1;
-      while (sujeito >= 0 && ADVERBIO.has(a[sujeito])) sujeito--;
-      if (a[sujeito] === "eu" && a.length - 1 - sujeito <= 3) return "ólho";
+      if (primeiraPessoa(a)) return "ólho";
       const inicio = !a.length || a.every((s) => ADVERBIO.has(s)) || a.join(" ") === "às vezes";
       return inicio && DIRECAO.has(b[0]) ? "ólho" : undefined;
     }
@@ -38,6 +51,23 @@ function alvo(w: string, a: string[], b: string[]): string | undefined {
       return a.slice(-7, -1).some((s) => MEMORIA.has(s)) &&
         !a.slice(-6, -1).some((s) => ["mudar", "mudou", "trocar", "trocou", "pintar", "misturar", "combinar", "tingir"].includes(s)) ? "cór" : undefined;
     }
+    case "molho":
+      if (primeiraPessoa(a) && b[0] !== "de") return "mólho";
+      return b[0] === "de" && FEIXES.has(b[1]) ? "mólho" : undefined;
+    case "zelo":
+      return primeiraPessoa(a) ? "zélo" : undefined;
+    case "seca":
+      // "A seca o afetou" tem pronome, não artigo + objeto de secar.
+      return !ARTIGO.has(ultimo) && OBJETO.has(b[0]) && SECAR.has(b[1]) ? "séca" : undefined;
+    case "fora":
+      // Não fecha o advérbio em "do lado de fora" ou "fora da sala".
+      return ["já", "nunca", "antes", "não"].includes(ultimo) && PARTICIPIOS.has(b[0]) ? "fôra" : undefined;
+    case "cerca":
+      // Mantém a barreira (a cerca) e a estimativa (cerca de).
+      return CERCADORES.has(ultimo) && OBJETO.has(b[0]) ? "cérca" : undefined;
+    case "conserto":
+      // "Eu o conserto amanhã": o pode ser um pronome, não um artigo.
+      return NOME_MASC.has(ultimo) || (ultimo === "o" && PREDICADO_CONSERTO.has(b[0])) ? "consêrto" : undefined;
     case "forma": {
       if (!ARTIGO.has(ultimo)) return undefined;
       const temComplemento = ["de", "do", "da"].includes(b[0]);
@@ -58,14 +88,13 @@ function alvo(w: string, a: string[], b: string[]): string | undefined {
  * devolve a grafia original ao pipeline legado; não adivinha o sentido.
  */
 export function pronunciasContextuaisSanta(texto: string, pessoais: Readonly<Record<string, string>> = {}): string {
-  if (!/(?:olho|sede|cor|forma)/iu.test(texto)) return texto;
   return texto.replace(/[^.!?…\n\r,;:]+/gu, (parte) => {
     const palavras = [...parte.matchAll(/[\p{L}\p{M}]+/gu)];
     const minusculas = palavras.map(([s]) => s.normalize("NFC").toLocaleLowerCase("pt-BR"));
     let pos = 0;
     return parte.replace(/[\p{L}\p{M}]+/gu, (original) => {
       const i = pos++, w = minusculas[i];
-      if (w !== "olho" && w !== "sede" && w !== "cor" && w !== "forma") return original;
+      if (!ALVOS.has(w)) return original;
       if (Object.hasOwn(pessoais, w)) return original;
       const novo = alvo(w, minusculas.slice(Math.max(0, i - 8), i), minusculas.slice(i + 1, i + 7));
       if (!novo) return original;

@@ -37,6 +37,35 @@ const casos = [
   ["A fôrma do bolo é de metal.", "A fôrma do bolo é de metal."],
   ["As aulas começam agora.", "As aulas começam agora."],
   ["EU OLHO PELA JANELA.", "EU ÓLHO PELA JANELA."],
+  ["Eu molho as plantas.", "Eu mólho as plantas."],
+  ["Eu sempre molho o pano.", "Eu sempre mólho o pano."],
+  ["Ela achou um molho de chaves.", "Ela achou um mólho de chaves."],
+  ["O molho de tomate ficou pronto.", "O molho de tomate ficou pronto."],
+  ["Molho.", "Molho."],
+  ["Ela seca o cabelo.", "Ela séca o cabelo."],
+  ["A lavadora seca as roupas.", "A lavadora séca as roupas."],
+  ["A seca durou meses.", "A seca durou meses."],
+  ["A seca o afetou.", "A seca o afetou."],
+  ["A roupa seca está na gaveta.", "A roupa seca está na gaveta."],
+  ["Eu zelo pelo material.", "Eu zélo pelo material."],
+  ["Eu sempre zelo por elas.", "Eu sempre zélo por elas."],
+  ["O zelo com os alunos fez diferença.", "O zelo com os alunos fez diferença."],
+  ["O aviso já fora enviado.", "O aviso já fôra enviado."],
+  ["A pauta nunca fora aprovada.", "A pauta nunca fôra aprovada."],
+  ["Deixe a caixa fora da sala.", "Deixe a caixa fora da sala."],
+  ["O gato ficou do lado de fora.", "O gato ficou do lado de fora."],
+  ["A polícia cerca o prédio.", "A polícia cérca o prédio."],
+  ["A guarda cerca a praça.", "A guarda cérca a praça."],
+  ["A cerca do jardim caiu.", "A cerca do jardim caiu."],
+  ["Há cerca de dez pessoas.", "Há cerca de dez pessoas."],
+  ["O conserto ficou pronto.", "O consêrto ficou pronto."],
+  ["Meu conserto durou uma hora.", "Meu consêrto durou uma hora."],
+  ["Eu conserto bicicletas.", "Eu conserto bicicletas."],
+  ["Eu o conserto amanhã.", "Eu o conserto amanhã."],
+  ["O conserto.", "O conserto."],
+  ["Fui ao concerto.", "Fui ao concerto."],
+  ["O AVISO JÁ FORA ENVIADO.", "O AVISO JÁ FÔRA ENVIADO."],
+  ["Ela seca, o cabelo ainda está molhado.", "Ela seca, o cabelo ainda está molhado."],
   ["Eu olho meu olho.", "Eu ólho meu olho."],
   ["Senti sede; a sede da empresa fica aqui.", "Senti sede; a séde da empresa fica aqui."],
 ] as const;
@@ -71,6 +100,13 @@ describe("pipeline da voz: previsão fonética com espeak real", () => {
     ["A sede da empresa mudou.", "sˈɛ", "Estou com sede.", "sˈe"],
     ["Sei a letra de cor.", "kˈɔ", "Escolha uma cor.", "kˈo"],
     ["A forma do bolo é de metal.", "fˈo", "A forma do objeto mudou.", "fˈɔ"],
+    ["Eu molho as plantas.", "mˈɔl", "O molho de tomate ficou pronto.", "mˈol"],
+    ["Ela achou um molho de chaves.", "mˈɔl", "O molho ficou pronto.", "mˈol"],
+    ["Ela seca o cabelo.", "sˈɛk", "A seca durou meses.", "sˈek"],
+    ["Eu zelo pelo material.", "zˈɛl", "O zelo com os alunos fez diferença.", "zˈel"],
+    ["O aviso já fora enviado.", "fˈo", "Deixe a caixa fora da sala.", "fˈɔ"],
+    ["A polícia cerca o prédio.", "sˈɛ", "A cerca do jardim caiu.", "sˈe"],
+    ["O conserto ficou pronto.", "sˈe", "Eu conserto bicicletas.", "sˈɛ"],
   ] as const;
 
   for (const sotaque of ["neutro", "carioca", "paulistano"] as const) {
@@ -94,6 +130,16 @@ describe("pipeline da voz: previsão fonética com espeak real", () => {
     expect(await trilha("A sede da empresa mudou.", a)).toContain("sˈe");
     expect(await trilha("Sei a letra de cor.", a)).toContain("kˈo");
     expect(await trilha("A forma do bolo é de metal.", a)).toContain("fˈɔ");
+  });
+
+  it("respeita preferências pessoais neste lote", async () => {
+    const a = { ...referenciaSantaLaboratorio(), pronuncias: "molho = môlho\nseca = sêca\nzelo = zêlo\nfora = fóra\ncerca = cêrca\nconserto = consérto" };
+    const casos = [
+      ["Eu molho as plantas.", "mˈol"], ["Ela seca o cabelo.", "sˈek"],
+      ["Eu zelo pelo material.", "zˈel"], ["O aviso já fora enviado.", "fˈɔ"],
+      ["A polícia cerca o prédio.", "sˈe"], ["O conserto ficou pronto.", "sˈɛ"],
+    ] as const;
+    for (const [frase, esperado] of casos) expect(await trilha(frase, a)).toContain(esperado);
   });
 
   it("não injeta a regra em outra voz, Piper ou no modo brasileiro desativado", async () => {

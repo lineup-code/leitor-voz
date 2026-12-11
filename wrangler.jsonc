@@ -23,7 +23,9 @@
     "OPENAI_ANALISE_MODEL": "gpt-5.4-mini",
     "GEMINI_ANALISE_MODEL": "gemini-3.8-flash",
     "ANALISE_PROVEDOR": "openai"
-  }
+  },
+  // Prévias do PR não recebem variáveis nem recursos da produção.
+  "previews": {}
   // Chaves secretas: NÃO coloque aqui. Cadastre no painel da Cloudflare, em
   // Worker > Settings > Variables and Secrets, com o tipo "Secret":
   //   OPENAI_API_KEY, ELEVENLABS_API_KEY, GEMINI_API_KEY, ACCESS_CODE (todas opcionais)
